@@ -67,6 +67,7 @@ u.map('n', '<Space><Backspace>', ':nohl<CR>')
 u.map('i', 'jk', '<ESC>')
 -- disabled: breaks when selection is at the end of the line or at last line of the buffer
 -- u.map('v', 'p', '"_dP') -- keep default register when substitute-putting in visual mode
+u.map('n', '<Leader>z', require('user.base64').peek_decode, { desc = 'Peek base64 content' })
 
 -- text files
 u.map('n', '<Leader>os', ':e ~/scratch.txt<CR>')
