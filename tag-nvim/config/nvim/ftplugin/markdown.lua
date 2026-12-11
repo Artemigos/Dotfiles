@@ -41,7 +41,7 @@ local function make_did_open_params(buf)
     local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, true)
     return {
         textDocument = {
-            uri = vim.uri_from_bufnr(buf),
+            uri = vim.uri.from_buf(buf),
             languageId = vim.bo[buf].filetype,
             version = vim.lsp.util.buf_versions[buf],
             text = table.concat(lines, '\n'),
@@ -50,7 +50,7 @@ local function make_did_open_params(buf)
 end
 
 vim.api.nvim_create_autocmd('BufEnter', {
-    buffer = vim.api.nvim_get_current_buf(),
+    buf = vim.api.nvim_get_current_buf(),
     callback = function(ev)
         local client = find_mdpls()
         if client then

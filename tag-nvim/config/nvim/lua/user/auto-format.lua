@@ -61,7 +61,7 @@ function M.toggle(bufnr)
         vim.api.nvim_create_autocmd('BufWritePre', {
             command = 'Format',
             group = M.augroup,
-            buffer = bufnr,
+            buf = bufnr,
         })
     end
 end
