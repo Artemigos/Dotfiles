@@ -120,13 +120,7 @@ function M.ref()
 end
 
 function M.diagnostics()
-    local stats = vim.diagnostic.status()
-    if stats == '' then
-        return ''
-    end
-    -- HACK: neovim unconditionally appends "%##" at the end of non-empty format, which I don't want
-    assert(stats:sub(-3) == '%##', 'Assumption for a [HACK] broken')
-    return stats:sub(1, -4)
+    return vim.diagnostic.status()
 end
 
 local function toggle_icon(icon, is_on, action_f_name)
