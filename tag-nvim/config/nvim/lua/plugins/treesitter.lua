@@ -64,6 +64,7 @@ require('nvim-treesitter').install({
 
 -- autoinstall and autostart parsers
 local function start_ts(bufnr, lang)
+    if not vim.api.nvim_buf_is_valid(bufnr) then return end
     if vim.treesitter.language.add(lang) then
         vim.treesitter.start(bufnr, lang)
     end
@@ -72,7 +73,7 @@ end
 vim.api.nvim_create_autocmd('FileType', {
     pattern = '*',
     callback = function(ev)
-        local lang = vim.treesitter.language.get_lang(vim.bo.filetype)
+        local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
         if lang == nil then return end
 
         local parsers = require('nvim-treesitter').get_available()
