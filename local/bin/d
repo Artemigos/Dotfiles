@@ -35,7 +35,7 @@ notify() {
 @reg has-cmd 'Check if command exists' 1
 has-cmd() {
     local CMD=${1:?Command required}
-    [ -x "$CMD" ] || [ -x "$(which "$CMD" 2>/dev/null)" ]
+    type "$CMD" >/dev/null 2>/dev/null
 }
 
 @reg require 'Make sure that commands exist' 1
