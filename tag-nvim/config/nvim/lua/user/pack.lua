@@ -14,6 +14,14 @@ function M.setup()
         end
         vim.pack.update(nil, opts)
     end, { desc = 'Update installed plugins', bang = true })
+    vim.api.nvim_create_user_command('PackRestore', function(args)
+        local opts = {}
+        if args.bang then
+            opts.force = true
+        end
+        opts.target = 'lockfile'
+        vim.pack.update(nil, opts)
+    end, { desc = 'Restore installed plugins to lockfile state', bang = true })
 
     local group = vim.api.nvim_create_augroup('user.pack', { clear = true })
     vim.api.nvim_create_autocmd('PackChanged', {
