@@ -38,6 +38,10 @@ output "DP-1" {
     scale 1
 }
 
+output "HDMI-A-1" {
+    scale 1
+}
+
 output "LG Display 0x05FF Unknown" {
     off
 }
